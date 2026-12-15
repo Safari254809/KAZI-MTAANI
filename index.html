@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kazi Mtaani | Register as a fundi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">Kazi Mtaani</a>
+    <nav>
+        <a href="index.html" aria-current="page">Register as a fundi</a>
+    </nav>
+</header>
+
+<main>
+    <section class="intro">
+        <h1>Your skills, found in your own neighbourhood.</h1>
+        <p>Masons, plumbers, electricians, mechanics, mama fua, errand runners and boda boda riders.
+           Register once and let clients near you find you.</p>
+    </section>
+
+    <form id="fundiForm" action="submit.php" method="post" novalidate>
+
+        <fieldset>
+            <legend>About you</legend>
+
+            <div class="field">
+                <label for="full_name">Full name</label>
+                <input type="text" id="full_name" name="full_name" maxlength="100" placeholder="e.g. Wanjiru Mwangi" autocomplete="name">
+                <span class="error" data-for="full_name" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+                <label for="phone">Phone number</label>
+                <input type="tel" id="phone" name="phone" maxlength="10" placeholder="07XXXXXXXX" inputmode="numeric" autocomplete="tel">
+                <span class="hint">Clients will call this number.</span>
+                <span class="error" data-for="phone" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+                <label for="location">Where do you work?</label>
+                <input type="text" id="location" name="location" list="areas" maxlength="80" placeholder="Start typing your estate">
+                <datalist id="areas">
+                    <option value="Kibera"></option>
+                    <option value="Kawangware"></option>
+                    <option value="Embakasi"></option>
+                    <option value="Kasarani"></option>
+                    <option value="Githurai"></option>
+                    <option value="Rongai"></option>
+                    <option value="Ruiru"></option>
+                    <option value="Kikuyu"></option>
+                    <option value="South B"></option>
+                    <option value="Westlands"></option>
+                </datalist>
+                <span class="error" data-for="location" aria-live="polite"></span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Your work</legend>
+
+            <div class="field">
+                <label for="service_type">What do you do?</label>
+                <select id="service_type" name="service_type">
+                    <option value="">Choose your trade</option>
+                    <option value="Mason">Mason</option>
+                    <option value="Plumber">Plumber</option>
+                    <option value="Electrician">Electrician</option>
+                    <option value="Mechanic">Mechanic</option>
+                    <option value="Mama Fua">Mama fua</option>
+                    <option value="Errand Runner">Errand runner</option>
+                    <option value="Boda Boda">Boda boda rider</option>
+                </select>
+                <span class="error" data-for="service_type" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+                <span class="label" id="skillsLabel">Your skills</span>
+                <div id="skillsBox" class="checks" role="group" aria-labelledby="skillsLabel">
+                    <p class="hint">Choose your trade above to see the skills that go with it.</p>
+                </div>
+                <span class="error" data-for="skills" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+                <label for="experience_years">Years of experience</label>
+                <input type="number" id="experience_years" name="experience_years" min="0" max="60" placeholder="0">
+                <span class="error" data-for="experience_years" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+                <span class="label" id="availLabel">When are you available?</span>
+                <div class="radios" role="radiogroup" aria-labelledby="availLabel">
+                    <label><input type="radio" name="availability" value="Weekdays"> Weekdays</label>
+                    <label><input type="radio" name="availability" value="Weekends"> Weekends</label>
+                    <label><input type="radio" name="availability" value="Any day"> Any day</label>
+                </div>
+                <span class="error" data-for="availability" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+                <label for="daily_rate">Usual rate per day (KES), optional</label>
+                <input type="number" id="daily_rate" name="daily_rate" min="0" max="100000" step="50" placeholder="e.g. 1500">
+                <span class="error" data-for="daily_rate" aria-live="polite"></span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Tell clients about you</legend>
+
+            <div class="field">
+                <label for="bio">Short bio</label>
+                <textarea id="bio" name="bio" rows="5" maxlength="400" placeholder="What jobs have you done? What makes clients trust you?"></textarea>
+                <span class="counter" id="bioCounter">0 / 400</span>
+                <span class="error" data-for="bio" aria-live="polite"></span>
+            </div>
+        </fieldset>
+
+        <button type="submit" class="btn">Register as a fundi</button>
+    </form>
+</main>
+
+<footer class="site-footer">
+    <p>Kazi Mtaani is a student project. Please use test data only.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
