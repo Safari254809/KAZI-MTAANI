@@ -22,6 +22,7 @@ const counter   = document.getElementById("bioCounter");
 service.addEventListener("change", function () {
     const list = SKILLS[service.value];
     skillsBox.innerHTML = "";
+    setError("skills", "");
 
     if (!list) {
         skillsBox.innerHTML = '<p class="hint">Choose your trade above to see the skills that go with it.</p>';
@@ -109,9 +110,11 @@ function validate() {
 
     // Bio
     const bioText = v("bio");
-    if (bioText.length < 20) {
-        ok = setError("bio", "Write at least 20 characters so clients know who you are.") && ok;
-    } else { setError("bio", ""); }
+    if (bioText.length < 20 || bioText.length > 400) {
+        ok = setError("bio", "Your bio must be between 20 and 400 characters.") && ok;
+    } else {
+        setError("bio", "");
+    }
 
     return ok;
 }

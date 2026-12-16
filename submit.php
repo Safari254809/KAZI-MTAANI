@@ -1,8 +1,9 @@
 <?php
-// submit.php: receives the fundi registration form, validates it again on the
-// server (never trust the browser), then saves it with a prepared statement.
-
 declare(strict_types=1);
+
+// submit.php: receives the fundi registration form, validates it again on the
+// server, then saves it with a prepared statement.
+
 require __DIR__ . '/config.php';
 
 // Allowed trades and their skills. Keep in sync with script.js.
